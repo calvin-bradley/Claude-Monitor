@@ -22,6 +22,8 @@ This is a fan project. It isn't made or endorsed by Anthropic.
 - A Windows PC with Claude Code, on the same home network. The scripts in `pc/` are
   PowerShell and have only been used on Windows 11.
 
+- Optional: a 3D printer for the [case and stand](case/README.md)
+
 Then follow [Setup](#setup).
 
 ## What's here
@@ -30,6 +32,7 @@ Then follow [Setup](#setup).
 | --- | --- |
 | `pi/` | Runs on the Pi. `monitor.py` is the main loop and web server, `store.py` tracks sessions, `controls.py` is what the buttons do, `screen.py` does the layout, `animation.py` draws the critter, `saver.py` is the screensaver, `panel.py` talks to the hardware. |
 | `pc/` | Runs on the PC. Claude Code hooks that report events, and a status line that reports usage. |
+| `case/` | 3D print files for the case and stand, and how to put it together. |
 | `tools/preview.py` | Saves a GIF of each state without the Pi. |
 | `tests/` | Checks that run without the Pi. |
 
