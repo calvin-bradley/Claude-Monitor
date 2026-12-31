@@ -3,6 +3,8 @@
 A desk monitor for Claude Code: a Raspberry Pi Zero 2 W with a Pimoroni Display
 HAT Mini, and a blocky critter that acts out what Claude is doing.
 
+<img src="previews/buddy.jpg" width="640" alt="The finished monitor in a yellow printed case with blue buttons. The screen says Done and the critter is smiling.">
+
 ![Editing](previews/working_editing.gif)
 ![Needs you](previews/waiting.gif)
 ![Done](previews/done.gif)

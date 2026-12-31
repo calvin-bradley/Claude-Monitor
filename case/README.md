@@ -1,5 +1,7 @@
 # Printed case
 
+<img src="../previews/buddy.jpg" width="480" alt="The case printed in yellow with blue buttons, with the power lead plugged into the top">
+
 A snap-together case with clicky buttons, on a leaning stand. The USB sockets are at
 the top, which is how the software expects it.
 
@@ -24,7 +26,7 @@ For a front plate in another colour, print it separately.
 
 ## You also need
 
-- A magnetic micro USB lead with a round tip and a swivel head. The case opening was
+- A magnetic micro USB lead with a round tip, like the one in the photo. The case opening was
   shaped around one, so an ordinary plug may not fit.
 - Four 8 mm x 2.2 mm stick-on rubber feet
 - Ten UK 2p coins, to weigh down the stand. Each well fits a stack about 25.9 mm
