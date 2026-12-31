@@ -5,12 +5,22 @@ the top, which is how the software expects it.
 
 | File | Parts | Printed in |
 | --- | --- | --- |
-| `desk-monitor-case-plate-1-pla.3mf` | Stand (82 x 70 x 31 mm) | PLA |
-| `desk-monitor-case-plate-2-petg.3mf` | Case back, front plate, left buttons, right buttons, 2 board spacers | PETG |
+| `desk-monitor-case-plate-1-pla` | Stand (82 x 70 x 31 mm) | PLA |
+| `desk-monitor-case-plate-2-petg` | Case back, front plate, left buttons, right buttons, 2 board spacers | PETG |
 
-The files were laid out for a Bambu P1 (256 mm bed). They ask for 0.2 mm layers, or
-0.16 mm for the buttons, and carry the walls and infill for each part. Check that your
-slicer has picked those up. For a front plate in another colour, print it separately.
+Each plate comes as a `.3mf` and an `.stl` of the same shapes. Use the `.3mf` if your
+slicer opens it, because it carries the settings below. An `.stl` can't, so set them
+yourself. The plates were laid out for a Bambu P1 (256 mm bed).
+
+| Part | Layer | Walls | Infill |
+| --- | --- | --- | --- |
+| Stand | 0.2 mm | 3 | 100% |
+| Case back | 0.2 mm | 3 | 20% |
+| Front plate | 0.2 mm | 3 | 30% |
+| Buttons | 0.16 mm | 3 | 100% |
+| Board spacers | 0.2 mm | 4 | 100% |
+
+For a front plate in another colour, print it separately.
 
 ## You also need
 
