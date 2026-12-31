@@ -1,0 +1,16 @@
+[Unit]
+Description=Claude Code desk monitor
+After=network.target
+
+[Service]
+# USER_NAME is filled in when the service is installed (see README.md)
+User=USER_NAME
+WorkingDirectory=/home/USER_NAME/claude-monitor
+ExecStart=/usr/bin/python3 /home/USER_NAME/claude-monitor/monitor.py
+# lgpio keeps small working files here
+Environment=LG_WD=/tmp
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

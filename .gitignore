@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# The shared secret and the PC's settings, in case a copy ends up here
+token
+.claude-monitor.json
+.claude/
+
+# Early design sketches that no longer match
+previews/characters.png
+previews/overview.gif
