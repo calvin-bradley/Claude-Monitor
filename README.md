@@ -188,3 +188,7 @@ shared token that is never sent, and the PC ignores an Allow that isn't signed b
 the monitor.
 
 The token lives in `~/claude-monitor/token` on the Pi and is made on first run.
+
+## Licence
+
+[MIT](LICENSE)
