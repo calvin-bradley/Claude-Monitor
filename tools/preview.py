@@ -51,7 +51,7 @@ SCRIPTS = {
     "working_online": [([PROMPT, ev("PreToolUse", "WebSearch")], 0, 4)],
     "working_thinking": [([PROMPT], 0, 4)],
     "waiting": [([OTHER, PROMPT, ev("PermissionRequest", "Bash")], 0, 3)],
-    "done": [([PROMPT, ev("Stop")], 0, 8.6)],
+    "done": [([PROMPT, ev("Stop")], 0, 13)],
     "error": [([PROMPT, ev("StopFailure")], 0, 4)],
     "background": [([PROMPT, ev("Stop", background=2)], 0, 10)],
     # awake, then skip to getting sleepy, then skip to nodding off

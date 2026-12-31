@@ -623,12 +623,12 @@ PARTY = ("green", "amber", "blue", "pink", "purple", "white")
 
 
 def scene_done(t):
-    """2.6 seconds of party, then a happy 6 second loop."""
+    """5 seconds of party, then an 8 second loop: happy swaying and a few more jumps."""
     c = Canvas()
     floor(c)
-    if t < 2.6:
-        for i in range(44):
-            start = scatter(i) * 0.7
+    if t < 5:
+        for i in range(88):                                   # two bursts of confetti
+            start = scatter(i) * 0.7 + (2.5 if i >= 44 else 0)
             if t > start:
                 age = t - start
                 x = 40 + (scatter(i + 50) - 0.5) * 84 * min(age * 1.6, 1)
@@ -637,11 +637,18 @@ def scene_done(t):
                     flat = int(age * 8 + i) % 2
                     c.rect(x, y, 1.5 if flat else 0.5, 0.5 if flat else 1.5,
                            PARTY[i % 6])
-        critter(c, 26, 5 - hop(t, 0.52, 4.5), "happy", 0, "high", "high",
+        critter(c, 26, 5 - hop(t, 0.5, 4.5), "happy", 0, "high", "high",
                 mouth="open", blush=True)
         return c
-    t -= 2.6
-    weather(c, t, 6)
+    t -= 5
+    weather(c, t, 8)
+    for i, x in enumerate((9, 69)):
+        c.rect(x, 28.5, 1.5, 0.5, PARTY[i])
+        c.rect(x + 4, 28.5, 0.5, 0.5, PARTY[i + 2])
+    if t >= 6:
+        critter(c, 26, 5 - hop(t - 6, 0.5, 4.5), "happy", 0, "high", "high",
+                mouth="open", blush=True)
+        return c
     sway = math.sin(2 * math.pi * t / 3)
     critter(c, 26 + sway, 5, "happy" if t < 4.2 or t > 5.2 else "open", 0,
             "down", "down", squash=0.5 + 0.5 * abs(sway), mouth="smile", blush=True)
@@ -650,9 +657,6 @@ def scene_done(t):
             p = (t - start) / 2.2
             c.glyph((54, 19)[i] + math.sin(p * 7), 13 - 9 * p, HEART, "pink",
                     1 if p < 0.8 else 0.5)
-    for i, x in enumerate((9, 69)):
-        c.rect(x, 28.5, 1.5, 0.5, PARTY[i])
-        c.rect(x + 4, 28.5, 0.5, 0.5, PARTY[i + 2])
     return c
 
 
@@ -918,7 +922,7 @@ CLIPS = {
     "online": (scene_online, 4, 12, 0),
     "thinking": (scene_thinking, 4, 12, 0),
     "waiting": (scene_waiting, 1.5, 12, 0),
-    "done": (scene_done, 8.6, 12, 2.6),
+    "done": (scene_done, 13, 12, 5),
     "error": (scene_error, 4, 12, 0),
     "background": (scene_background, 10, 12, 0),
     "idle": (scene_idle, 8, 8, 0),
