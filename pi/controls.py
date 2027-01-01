@@ -15,7 +15,8 @@ right allows it. When Claude asks a question, any button opens it, a tap picks t
 option in that corner and holding that corner confirms it.
 
 After ten quiet minutes the screensaver starts. Any button stops it, and does nothing
-else.
+else. After an hour with no news from the PC the screen and light go off, until there is
+some or a button is pressed.
 
 Saying yes always takes a hold, because one press of a worn or bouncy button can
 arrive as several quick taps, but never as a long steady one. Taps happen when the button comes back up, because until then it might
@@ -33,6 +34,7 @@ TOAST_FOR, GUIDE_FOR = 1.8, 10.0
 PLAY = {"top_left": ("pat", 3.0), "bottom_left": ("snack", 4.0), "bottom_right": ("dance", 4.0)}
 CORNERS = ("top_left", "top_right", "bottom_left", "bottom_right")   # option order
 SAVER_AFTER = 10 * 60       # seconds of nothing happening before the screensaver
+SLEEP_AFTER = 60 * 60       # seconds without news or a button before the screen goes off
 OPEN_FOR = 20.0             # seconds an opened question waits before closing again
 
 
@@ -53,17 +55,22 @@ class Controls:
         self._opened_at, self._open_until, self._choice = 0.0, 0.0, -1
         self._next_until = 0.0
         self._touched, self._saver = 0.0, False
+        self._asleep = False        # the screen has gone off by itself
 
     @property
     def brightness(self):
-        return BRIGHTNESS[self.level]
+        return 0.0 if self._asleep else BRIGHTNESS[self.level]
 
     def button(self, role, pressed, now):
         if pressed or role == "top_right":      # let go, or pressed something else
             self._off_at = 0.0
         self._touched = now
         if pressed:
-            if not self.brightness:             # any button wakes the screen, only
+            if self._asleep:                    # any button wakes the screen, only
+                self._asleep = self._saver = False
+                if not self.brightness:
+                    self.level = 0
+            elif not self.brightness:
                 self.level = 0
             elif self._saver:                   # any button stops the screensaver, only
                 self._saver = False
@@ -83,7 +90,7 @@ class Controls:
             self._let_go[role] = now
 
     def tick(self, now):
-        """Fire holds as soon as they are long enough."""
+        """Fire holds as soon as they are long enough, and turn the screen off or on."""
         for role, since in list(self._down.items()):
             if now >= since + HOLD:             # same sum as due(), so they agree
                 del self._down[role]
@@ -94,6 +101,11 @@ class Controls:
         if self._off_at and now >= self._off_at:
             self._off_at, self.shutdown = 0.0, True
             print("Shutdown requested", flush=True)
+        asleep = not self.shutdown and (
+            now - max(self.store.last_news(), self._touched) >= SLEEP_AFTER)
+        if asleep != self._asleep:
+            self._asleep = asleep
+            print(f"Screen {'off: no news' if asleep else 'back on'}", flush=True)
 
     def shutdown_failed(self, now):
         self.shutdown, self._guide_until = False, 0.0

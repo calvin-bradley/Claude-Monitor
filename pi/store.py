@@ -130,6 +130,7 @@ class Store:
         self._empty_since = clock()
         self._pinned, self._pinned_at = None, 0.0
         self._saver_until = 0.0
+        self._heard = clock()
 
     # ---------------------------------------------------------- from the PC
 
@@ -142,6 +143,8 @@ class Store:
         tool = str(data.get("tool") or "")
         now = self._now()
         with self._lock:
+            if kind != "SessionEnd":            # closing Claude needn't light the screen up
+                self._heard = now
             if kind in ("SessionEnd", "Stop", "StopFailure", "Interrupt", "UserPromptSubmit"):
                 if not data.get("agent"):
                     self._drop([i for i, a in self._asks.items() if a.session == key])
@@ -201,6 +204,7 @@ class Store:
             return False
         now = self._now()
         with self._lock:
+            self._heard = now
             if ask_id in self._asks:
                 self._asks[ask_id].seen = now
                 return True
@@ -293,6 +297,12 @@ class Store:
         """Run the screensaver now, whatever the sessions are doing."""
         with self._lock:
             self._saver_until = self._now() + SAVER_SHOW
+
+    def last_news(self):
+        """When Claude last did anything. Now, if someone asked to see the screensaver."""
+        now = self._now()
+        with self._lock:
+            return now if now < self._saver_until else self._heard
 
     # ---------------------------------------------------------- from buttons
 

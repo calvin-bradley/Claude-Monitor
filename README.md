@@ -71,7 +71,11 @@ through space, falling symbols, the northern lights and a bouncing
 critter, a minute each. News from Claude or any button stops it; that press does
 nothing else. The clock and usage bars are hidden while it runs.
 
-Change `SAVER_AFTER` in `pi/controls.py` for a different wait. To see it now, for up
+After an hour with no news from Claude, the screen and LED go off. They come back on
+when Claude does something, or when you press a button. If you turned the screen off
+yourself, only a button brings it back.
+
+Change `SAVER_AFTER` and `SLEEP_AFTER` in `pi/controls.py` for different waits. To see it now, for up
 to 5 minutes:
 
 ```powershell

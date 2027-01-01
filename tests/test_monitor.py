@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pi"))
 import monitor  # noqa: E402
 import panel  # noqa: E402
 from animation import CLIPS, HATS, Animator, season_for  # noqa: E402
-from controls import Controls  # noqa: E402
+from controls import SLEEP_AFTER, Controls  # noqa: E402
 from saver import SCENE_FOR, SCENES, Saver  # noqa: E402
 from screen import DOING, Screen  # noqa: E402
 from store import Store  # noqa: E402
@@ -422,6 +422,59 @@ class SaverTest(unittest.TestCase):
         self.assertTrue(self.look().saver)
         self.tap()
         self.assertFalse(self.look().saver)
+
+    def lit(self, wait=0.0):
+        self.look(wait)
+        self.controls.tick(self.now)
+        return self.controls.brightness
+
+    def test_screen_goes_off_after_an_hour_without_news(self):
+        for event in ("SessionStart", "UserPromptSubmit", "StopFailure", "PermissionRequest"):
+            self.setUp()
+            send(self.store, event)                     # whatever it was showing
+            self.controls.level = 1
+            self.assertEqual(self.lit(SLEEP_AFTER - 1), 0.4, event)
+            self.assertEqual(self.lit(2), 0.0, event)
+            self.store.set_usage(5, 5)                  # neither of these is Claude at work
+            send(self.store, "SessionEnd", session="b")
+            self.assertEqual(self.lit(), 0.0, event)
+            send(self.store, "SessionStart")            # back as bright as it was
+            self.assertEqual(self.lit(), 0.4, event)
+
+    def test_a_request_lights_the_screen_and_keeps_it_lit(self):
+        self.assertEqual(self.lit(SLEEP_AFTER), 0.0)
+        for _ in range(3):
+            self.store.ask(ASK)
+            self.assertEqual(self.lit(), 1.0)
+            self.assertEqual(self.lit(SLEEP_AFTER - 1), 1.0)
+
+    def test_a_button_lights_the_screen_and_does_nothing_else(self):
+        self.controls.level = 2
+        self.assertEqual(self.lit(SLEEP_AFTER), 0.0)
+        self.tap()
+        self.assertEqual(self.lit(), 0.12)
+        self.assertEqual((self.look().saver, self.look().toast), (False, ""))
+        self.assertEqual(self.lit(SLEEP_AFTER - 1), 0.12)
+        self.assertEqual(self.lit(1), 0.0)
+        self.controls.button("top_right", True, self.now)   # held: still only wakes it
+        for _ in range(50):
+            self.lit(0.1)
+        self.assertEqual((self.look().guide, self.controls.shutdown), (False, False))
+
+    def test_news_leaves_a_screen_someone_turned_off_alone(self):
+        self.controls.level = 3
+        self.assertEqual(self.lit(SLEEP_AFTER), 0.0)
+        send(self.store, "UserPromptSubmit")
+        self.assertEqual(self.lit(), 0.0)
+        self.assertEqual(self.lit(SLEEP_AFTER), 0.0)
+        self.tap()                                      # one press is enough
+        self.assertEqual(self.lit(), 1.0)
+
+    def test_asking_for_the_screensaver_lights_the_screen(self):
+        self.assertEqual(self.lit(SLEEP_AFTER), 0.0)
+        self.store.show_saver()
+        self.assertEqual(self.lit(), 1.0)
+        self.assertEqual(self.lit(301), 0.0)
 
     def test_what_is_sent_matches_what_is_drawn(self):
         screen, glass = Screen(), FakeGlass()
